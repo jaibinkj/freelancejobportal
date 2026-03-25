@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAFT | Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Shell -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="brand-logo">CRAFT<span>.</span></h1>
+            </div>
+            <nav id="sidebar-nav" class="nav-links">
+                <!-- Links injected by loader -->
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-initial">A</div>
+                    <div class="user-info">
+                        <p class="name" id="user-name">Loading...</p>
+                        <p class="role" id="user-role">Admin</p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="logout-btn">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2 id="page-title" class="page-title">Dashboard</h2>
+                <div class="topbar-actions flex items-center gap-4">
+                    <div style="width: 38px; height: 38px; background: var(--bg-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);">
+                        <i class="fa-regular fa-bell text-secondary"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div id="content-area" class="content-wrapper">
+                <div id="page-loader" class="page-loader">
+                    <div class="loader-spinner"></div>
+                </div>
+                
+                <div id="dashboard-content" class="hidden">
+                    <div class="grid-3 mb-6">
+                        <div class="stat-card">
+                            <p class="stat-label">Total Users</p>
+                            <h3 class="stat-value" id="stat-total-users">0</h3>
+                        </div>
+                        <div class="stat-card blue">
+                            <p class="stat-label">Total Jobs</p>
+                            <h3 class="stat-value" id="stat-total-jobs">0</h3>
+                        </div>
+                        <div class="stat-card accent">
+                            <p class="stat-label">Active Projects</p>
+                            <h3 class="stat-value" id="stat-active-projects">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="../js/modules/admin-dashboard-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAFT | Invoices</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Shell -->
+        <aside class="sidebar no-print">
+            <div class="sidebar-header">
+                <h1 class="brand-logo">CRAFT<span>.</span></h1>
+            </div>
+            <nav id="sidebar-nav" class="nav-links"></nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-initial">C</div>
+                    <div class="user-info">
+                        <p class="name" id="user-name">Loading...</p>
+                        <p class="role" id="user-role">Client</p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar no-print">
+                <h2 id="page-title" class="page-title">Billing & Invoices</h2>
+            </header>
+
+            <div id="content-area" class="content-wrapper">
+                <div id="page-loader" class="page-loader"><div class="loader-spinner"></div></div>
+                
+                <div id="dashboard-content" class="hidden">
+                    <div class="table-container no-print">
+                        <div class="table-header">
+                            <h3 style="font-weight: 700;">All Invoices</h3>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Project</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoices-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Printable Invoice Structure (Hidden until printed) -->
+    <div id="printable-invoice" class="hidden" style="width: 100%; max-width: 800px; margin: 0 auto; background: white; padding: 40px; color: black; font-family: Arial, sans-serif;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #FFD700; padding-bottom: 20px; margin-bottom: 20px;">
+            <div>
+                <h1 style="font-size: 32px; font-weight: 900; margin: 0; color: #0A2463; font-style: italic;">CRAFT<span style="color: #FFD700;">.</span></h1>
+                <p style="margin: 5px 0 0; color: #666; font-size: 14px; text-transform: uppercase;">Official Invoice</p>
+            </div>
+            <div style="text-align: right;">
+                <h2 style="margin: 0; font-size: 24px; color: #333;">INVOICE</h2>
+                <p style="margin: 5px 0 0; color: #666;" id="print-inv-id">#INV-XXXXX</p>
+                <p style="margin: 5px 0 0; color: #666;" id="print-date">Date: </p>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 40px;">
+            <div>
+                <h4 style="margin: 0 0 5px; color: #0A2463; text-transform: uppercase; font-size: 12px;">Billed To:</h4>
+                <p style="margin: 0; font-size: 16px; font-weight: bold;" id="print-client">Client Name</p>
+            </div>
+            <div style="text-align: right;">
+                <h4 style="margin: 0 0 5px; color: #0A2463; text-transform: uppercase; font-size: 12px;">Provided By:</h4>
+                <p style="margin: 0; font-size: 16px; font-weight: bold;" id="print-freelancer">Freelancer Name</p>
+            </div>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 40px;">
+            <thead>
+                <tr style="background-color: #F4F7F6;">
+                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd; color: #333;">Description</th>
+                    <th style="padding: 12px; text-align: right; border-bottom: 1px solid #ddd; color: #333;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 15px 12px; border-bottom: 1px solid #ddd;" id="print-project">Project Title Web Dev</td>
+                    <td style="padding: 15px 12px; text-align: right; font-weight: bold; border-bottom: 1px solid #ddd;" id="print-amount">$0.00</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px 12px; text-align: right; font-weight: bold; font-size: 18px;">Total Due:</td>
+                    <td style="padding: 15px 12px; text-align: right; font-weight: bold; font-size: 18px; color: #0A2463;" id="print-total">$0.00</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="text-align: center; color: #888; font-size: 14px;">
+            <p style="margin-bottom: 5px;">Thank you for your business.</p>
+            <p><strong>Status:</strong> <span id="print-status">Unpaid</span></p>
+        </div>
+    </div>
+
+    <style>
+        @media print {
+            body { background: white !important; margin: 0; padding: 0; }
+            .dashboard-layout, .no-print { display: none !important; }
+            #printable-invoice { display: block !important; margin-top: 20px; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+
+    <script type="module" src="../js/modules/invoices-script.js"></script>
+</body>
+</html>

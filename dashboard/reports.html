@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAFT | Platform Reports</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h1 class="brand-logo">CRAFT<span>.</span></h1></div>
+            <nav id="sidebar-nav" class="nav-links"></nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-initial">A</div>
+                    <div class="user-info">
+                        <p class="name" id="user-name">Loading...</p>
+                        <p class="role" id="user-role">Admin</p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h2 id="page-title" class="page-title">Platform Reports</h2>
+                <button class="btn btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Report</button>
+            </header>
+
+            <div id="content-area" class="content-wrapper">
+                <div id="page-loader" class="page-loader"><div class="loader-spinner"></div></div>
+                
+                <div id="dashboard-content" class="hidden">
+                    <div class="grid-3 mb-6">
+                        <div class="stat-card">
+                            <p class="stat-label">Total Jobs Created</p>
+                            <h3 class="stat-value" id="rep-jobs">0</h3>
+                        </div>
+                        <div class="stat-card blue">
+                            <p class="stat-label">Total Projects Initiated</p>
+                            <h3 class="stat-value" id="rep-projects">0</h3>
+                        </div>
+                        <div class="stat-card accent">
+                            <p class="stat-label">Total Invoiced Volume</p>
+                            <h3 class="stat-value" id="rep-volume">$0</h3>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3 class="mb-4 text-secondary">User Distribution</h3>
+                            <ul class="space-y-2 p-0 m-0" style="list-style: none;">
+                                <li class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
+                                    <span class="font-bold">Clients</span> <span class="badge open" id="count-clients">0</span>
+                                </li>
+                                <li class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
+                                    <span class="font-bold">Freelancers</span> <span class="badge in-progress" id="count-freelancers">0</span>
+                                </li>
+                                <li class="flex justify-between items-center py-2">
+                                    <span class="font-bold">Administrators</span> <span class="badge closed" id="count-admins">0</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="card">
+                            <h3 class="mb-4 text-secondary">Project Status</h3>
+                            <ul class="space-y-2 p-0 m-0" style="list-style: none;">
+                                <li class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
+                                    <span class="font-bold">In Progress</span> <span class="badge in-progress" id="count-prog">0</span>
+                                </li>
+                                <li class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
+                                    <span class="font-bold">Under Review</span> <span class="badge warning" id="count-rev">0</span>
+                                </li>
+                                <li class="flex justify-between items-center py-2">
+                                    <span class="font-bold">Completed</span> <span class="badge success" id="count-comp">0</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <style>
+        @media print {
+            body { background: white !important; }
+            .sidebar, .topbar button { display: none !important; }
+            .dashboard-layout { display: block; }
+            .main-content { margin-left: 0; padding: 0; }
+            .card { border: 1px solid #ddd; box-shadow: none; break-inside: avoid; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+    
+    <script type="module" src="../js/modules/reports-script.js"></script>
+</body>
+</html>

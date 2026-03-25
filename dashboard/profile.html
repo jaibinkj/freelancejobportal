@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAFT | My Profile</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Shell -->
+        <aside class="sidebar">
+            <div class="sidebar-header"><h1 class="brand-logo">CRAFT<span>.</span></h1></div>
+            <nav id="sidebar-nav" class="nav-links"></nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-initial">U</div>
+                    <div class="user-info">
+                        <p class="name" id="user-name">Loading...</p>
+                        <p class="role" id="user-role">User</p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h2 id="page-title" class="page-title">My Profile</h2>
+            </header>
+
+            <div id="content-area" class="content-wrapper">
+                <div id="page-loader" class="page-loader"><div class="loader-spinner"></div></div>
+                
+                <div id="dashboard-content" class="hidden">
+                    <div class="card" style="max-width: 600px;">
+                        <h3 class="mb-6">Profile Details</h3>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" id="profName" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address (Non-editable)</label>
+                                <input type="email" id="profEmail" class="form-input" disabled style="background: var(--bg-light); cursor: not-allowed;">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Account Role</label>
+                                <input type="text" id="profRole" class="form-input" disabled style="background: var(--bg-light); cursor: not-allowed;">
+                            </div>
+                            
+                            <!-- Freelancer specific fields could go here -->
+                            <div id="freelancerFields" class="hidden">
+                                <div class="form-group">
+                                    <label class="form-label">Skills / Headline</label>
+                                    <input type="text" id="profSkills" class="form-input" placeholder="e.g. Senior Frontend Developer | React | Vue">
+                                </div>
+                            </div>
+                            
+                            <button type="submit" id="saveProfileBtn" class="btn btn-primary mt-4">
+                                <span>Save Changes</span>
+                                <div class="loader-spinner hidden"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="../js/modules/profile-script.js"></script>
+</body>
+</html>

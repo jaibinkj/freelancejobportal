@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAFT | Earnings</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h1 class="brand-logo">CRAFT<span>.</span></h1></div>
+            <nav id="sidebar-nav" class="nav-links"></nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-initial">F</div>
+                    <div class="user-info">
+                        <p class="name" id="user-name">Loading...</p>
+                        <p class="role" id="user-role">Freelancer</p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h2 id="page-title" class="page-title">Earnings</h2>
+            </header>
+
+            <div id="content-area" class="content-wrapper">
+                <div id="page-loader" class="page-loader"><div class="loader-spinner"></div></div>
+                
+                <div id="dashboard-content" class="hidden">
+                    <div class="grid-2 mb-6">
+                        <div class="stat-card">
+                            <p class="stat-label">Total Withdrawals</p>
+                            <h3 class="stat-value text-muted">$0.00</h3>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-label">Total Earnings (Paid)</p>
+                            <h3 class="stat-value text-success" id="total-earnings">$0.00</h3>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 style="font-weight: 700;">Earnings History</h3>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Project Title</th>
+                                    <th>Amount</th>
+                                    <th>Date Completed</th>
+                                    <th>Payment Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="earnings-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="../js/modules/earnings-script.js"></script>
+</body>
+</html>
